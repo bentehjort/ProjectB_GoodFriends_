@@ -1,50 +1,91 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿<!doctype html>
+@using Configuration.Options
+@using Microsoft.Extensions.Options
+@inject IConfiguration configuration;
+@inject IOptions<EnvironmentOptions> envOptions;
+@{}
+
+<html lang="en" data-bs-theme="auto">
+<!-- Part of page Frame -->
+<!-- html-head with all resources -->
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - AppMvc</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/AppMvc.styles.css" asp-append-version="true" />
+    <!--From index.cshtml-->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="Martin Lenart, Seido AB">
+
+    <!-- Modified from index.cshtml-->
+    <title>AppFriendsMVC - @ViewData["Title"]</title>
+
+    <!--From index.cshtml-->
+    <link rel="apple-touch-icon" sizes="180x180" href="~/favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="~/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="~/favicon_io/favicon-16x16.png">
+    <link rel="manifest" href="~/favicon_io/site.webmanifest">
+
+
+    <!--From index.cshtml-->
+    <!-- Bootstrap styles from their respective templates  -->
+    <link href="~/lib/bootstrap/dist/css/bootstrap.css" rel="stylesheet">
+    <link href="~/css/navbars-offcanvas.css" rel="stylesheet">
+    <link href="~/css/features.css" rel="stylesheet">
+    <link href="~/css/grid.css" rel="stylesheet">
+    <link href="~/css/sign-in.css" rel="stylesheet">
+    <link href="~/css/modals.css" rel="stylesheet">
+
 </head>
+
+
+<!-- Part of page Frame -->
+<!-- Header and Menu -->
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">AppMvc</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
+    <!-- SVG icons for buttons etc-->
+    <!-- SVG icons for buttons etc-->
+    <!-- PASTE HERE: the icon block -->
+
     <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+        <header class="d-flex flex-wrap justify-content-center py-3 mb-4 border-bottom">
+            <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none">
+                <span class="fs-4">AppFriendsMVC - @ViewData["Title"]</span>
+            </a>
+
+            <ul class="nav nav-pills">
+                <li class="nav-item"><a asp-area="" asp-controller="Home" asp-action="Index" class="nav-link" aria-current="page">Home</a></li>
+                <li class="nav-item"><a href="~/index.html" class="nav-link" aria-current="page">Static</a></li>
+            </ul>
+        </header>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - AppMvc - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <main>
+        @RenderBody()
+    </main>
+
+    <!-- PASTE HERE: the modal block -->
+
+    <!-- Part of page Frame -->
+    <!-- Footer with copyright notice -->
+    <div class="container">
+      <footer class="row row-cols-1 row-cols-sm-2 row-cols-md-5 py-5 my-5 border-top">
+        <div class="col mb-2">
+            <a asp-area="" asp-controller="Home" asp-action="Index" class="mb-3 me-2 mb-md-0 text-body-secondary text-decoration-none lh-1">
+                <span class="mb-3 mb-md-0 text-body-secondary">&copy;&nbsp;2026&nbsp;Seido&nbsp;AB</span>
+            </a>
         </div>
-    </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
+      </footer>
+    </div>
+ 
+    <!-- Part of page Frame -->
+    <!-- Bootstrap Javascript -->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.js"></script>
+
+    <!-- .NET unobstrusive validation -->
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+
+    <!-- SeidoAB script helpers -->
+    <script src="~/js/seido/modals.js" asp-append-version="true"></script>
+    <script src="~/js/seido/select-list-items.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("script", false)
 </body>
 </html>
